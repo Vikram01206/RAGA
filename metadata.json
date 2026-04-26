@@ -1,0 +1,6 @@
+{
+  "name": "RAGA",
+  "description": "Offline Neo-Brutalist Music Player using Android SAF",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["android"]
+}

@@ -1,0 +1,73 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300;1,400;1,500&family=Inter:wght@400;700;800;900&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Inter", "Playfair Display", serif;
+  --font-ui: "Inter", sans-serif;
+  --font-numeric: "DM Mono", monospace;
+
+  --color-crimson: #005fac; /* Primary Blue from theme */
+  --color-crimson-dark: #001d35;
+  --color-crimson-light: #d3e4ff;
+  --color-cream: #f0f4f8; /* Surface from theme */
+  --color-cream-dark: #e1e2e5;
+  --color-cream-warm: #f8fafc; /* Lighter background */
+  --color-ink: #1a1c1e; /* Primary text */
+  --color-ink-muted: #44474e; /* Secondary text */
+  --color-gold: #ba1a1a; /* Using red accent for "gold" equivalent */
+}
+
+@layer base {
+  body {
+    @apply bg-cream text-ink font-ui antialiased overflow-hidden;
+  }
+}
+
+@layer components {
+  .brutal-card {
+    border-width: 1px;
+    border-color: #dee3e9;
+    background-color: #f8fafc;
+    border-radius: 2.5rem;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    transition-property: all;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 150ms;
+    overflow: hidden;
+  }
+  
+  .brutal-card:active {
+    transform: scale(0.98);
+    box-shadow: inset 0 2px 4px 0 rgba(0, 0, 0, 0.06);
+  }
+
+  .brutal-btn {
+    border-width: 1px;
+    border-color: #dee3e9;
+    background-color: #e1e2e5;
+    border-radius: 2.5rem;
+    box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+    @apply px-6 py-3 uppercase tracking-widest text-xs font-black text-center cursor-pointer transition-all flex items-center justify-center;
+  }
+  
+  .brutal-btn:active {
+    transform: scale(0.95);
+  }
+
+  .brutal-btn-primary {
+    border-radius: 2rem;
+    background-color: #005fac;
+    color: #ffffff;
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+    @apply px-6 py-4 uppercase tracking-widest text-sm font-black text-center cursor-pointer transition-all flex items-center justify-center border-none;
+  }
+  
+  .brutal-btn-primary:active {
+    transform: scale(0.95);
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+  }
+
+  .text-heading {
+    @apply font-display font-black tracking-tighter leading-none;
+  }
+}
